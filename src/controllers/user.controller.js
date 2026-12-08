@@ -26,7 +26,7 @@ const deleteUser = async (req, res) => {
 const updateUserRole = async (req, res) => {
   try {
     const { id } = req.params;
-    const { role } = req.body;
+    const { role } = req.body || {};
     // Prevent changing your own role
     if (id === req.user.id) {
       return res.status(400).json({ message: "Cannot change your own role" });
